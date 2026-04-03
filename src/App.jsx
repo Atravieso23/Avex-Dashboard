@@ -7,7 +7,6 @@ import { useSheetData, useStats, useTeamStats, useBatteryStats } from './hooks/u
 import Icon       from './components/Icon'
 import Modal      from './components/Modal'
 import BarChart   from './components/BarChart'
-import ChatPanel  from './components/ChatPanel'
 
 // Tabs
 import SummaryTab from './tabs/SummaryTab'
@@ -28,8 +27,6 @@ export default function App() {
   const [selectedRiders,  setSelectedRiders]  = useState([])
   const [hidden,          setHidden]          = useState([])
   const [expandedChart,   setExpandedChart]   = useState(null)
-  const [chatOpen,        setChatOpen]        = useState(false)
-
   // Set default date range when data loads
   useMemo(() => {
     if (!rawData) return
@@ -146,14 +143,6 @@ export default function App() {
               </div>
 
               <button
-                onClick={() => setChatOpen(true)}
-                className="flex items-center gap-2 px-3 sm:px-4 py-2.5 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-wider hover:bg-blue-700 transition-all shadow-sm"
-              >
-                <Icon name="spark" size={14} className="text-white/80" />
-                <span className="hidden sm:inline">Claude</span>
-              </button>
-
-              <button
                 onClick={loadCloud}
                 className="p-2.5 bg-slate-100 text-slate-500 rounded-2xl hover:bg-slate-200 transition-all"
               >
@@ -179,7 +168,7 @@ export default function App() {
 
       {/* ── Tab content ── */}
       <div className="max-w-6xl mx-auto px-4 md:px-6 pt-6 space-y-6">
-        {tab === 'summary'  && <SummaryTab  stats={stats}  rawData={rawData} />}
+        {tab === 'summary'  && <SummaryTab  stats={stats} />}
         {tab === 'trends'   && (
           <TrendsTab
             stats={stats}
@@ -216,11 +205,8 @@ export default function App() {
         )}
       </Modal>
 
-      {/* ── Claude chat panel ── */}
-      <ChatPanel stats={stats} data={rawData} isOpen={chatOpen} onClose={() => setChatOpen(false)} />
-
       <footer className="mt-16 text-center text-slate-300 font-bold text-[9px] uppercase tracking-[0.3em] no-print font-mono">
-        AVEX Analytics • Claude AI • {new Date().getFullYear()}
+        AVEX Analytics • {new Date().getFullYear()}
       </footer>
     </div>
   )

@@ -1,15 +1,12 @@
 import MetricCard   from '../components/MetricCard'
 import TableSection  from '../components/TableSection'
-import AIInsightCard from '../components/AIInsightCard'
 
-export default function SummaryTab({ stats, rawData }) {
+export default function SummaryTab({ stats }) {
   if (!stats) return null
   const { summary } = stats
 
   return (
     <div className="space-y-8 animate-fade-up">
-      <AIInsightCard stats={stats} data={rawData} />
-
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <MetricCard
           title="Líder Asistencias"
