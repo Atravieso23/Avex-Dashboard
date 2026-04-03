@@ -147,10 +147,10 @@ export default function App() {
 
               <button
                 onClick={() => setChatOpen(true)}
-                className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-wider hover:bg-blue-700 transition-all shadow-sm"
+                className="flex items-center gap-2 px-3 sm:px-4 py-2.5 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-wider hover:bg-blue-700 transition-all shadow-sm"
               >
                 <Icon name="spark" size={14} className="text-white/80" />
-                Claude
+                <span className="hidden sm:inline">Claude</span>
               </button>
 
               <button
